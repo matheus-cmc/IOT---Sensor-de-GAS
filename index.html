@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monitoramento de Gás - Sistema de Segurança</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚨 Monitoramento de Gás</h1>
+      <p class="subtitle">Sistema de segurança em tempo real</p>
+    </header>
+
+    <!-- Status de Conexão -->
+    <div id="connection-status" class="status connecting">
+      <div class="status-indicator"></div>
+      <span>Conectando ao banco de dados...</span>
+    </div>
+
+    <!-- Cards de Informações -->
+    <div class="cards-container">
+      <!-- Card do Sensor -->
+      <div class="card">
+        <h2>📊 Dados do Sensor</h2>
+        <div class="sensor-data">
+          <div class="data-item">
+            <label>Valor do Sensor:</label>
+            <span id="sensor-value" class="value">--</span>
+          </div>
+          <div class="data-item">
+            <label>Porcentagem de Gás:</label>
+            <span id="gas-percentage" class="value">--%</span>
+          </div>
+          <div class="data-item">
+            <label>Estado do Ambiente:</label>
+            <span id="environment-state" class="value state-safe">--</span>
+          </div>
+          <div class="data-item">
+            <label>Última Atualização:</label>
+            <span id="last-update" class="value">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card dos LEDs -->
+      <div class="card">
+        <h2>💡 Status dos LEDs</h2>
+        <table class="leds-table">
+          <thead>
+            <tr>
+              <th>LED</th>
+              <th>Status</th>
+              <th>Significado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="led-name">
+                <span class="led-color red"></span>
+                Vermelho
+              </td>
+              <td>
+                <span id="led-vermelho" class="led-circle off"></span>
+                <span id="led-vermelho-text" class="led-text">Desligado</span>
+              </td>
+              <td class="led-meaning">Nível Perigoso</td>
+            </tr>
+            <tr>
+              <td class="led-name">
+                <span class="led-color yellow"></span>
+                Amarelo
+              </td>
+              <td>
+                <span id="led-amarelo" class="led-circle off"></span>
+                <span id="led-amarelo-text" class="led-text">Desligado</span>
+              </td>
+              <td class="led-meaning">Nível Normal</td>
+            </tr>
+            <tr>
+              <td class="led-name">
+                <span class="led-color green"></span>
+                Verde
+              </td>
+              <td>
+                <span id="led-verde" class="led-circle off"></span>
+                <span id="led-verde-text" class="led-text">Desligado</span>
+              </td>
+              <td class="led-meaning">Ambiente Seguro</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Indicador Visual de Nível -->
+    <div class="level-indicator">
+      <h3>Nível de Gás Detectado</h3>
+      <div class="gauge">
+        <div class="gauge-background">
+          <div class="gauge-safe">Seguro</div>
+          <div class="gauge-normal">Normal</div>
+          <div class="gauge-danger">Perigo</div>
+        </div>
+        <div id="gauge-needle" class="gauge-needle"></div>
+      </div>
+      <div class="gauge-labels">
+        <span>0%</span>
+        <span>50%</span>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <!-- Log de Atividades -->
+    <div class="card">
+      <h2>📝 Log de Atividades</h2>
+      <div id="activity-log" class="activity-log">
+        <div class="log-entry">Sistema iniciado. Aguardando dados...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
